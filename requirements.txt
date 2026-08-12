@@ -1,0 +1,22 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.8.0
+torchvision==0.23.0
+torchaudio==2.8.0
+opencv-python
+gradio==6.22.0
+imageio
+imageio-ffmpeg
+einops
+omegaconf
+lightning
+ultralytics
+tqdm
+PyOpenGL
+timm
+colored
+pyrender
+trimesh
+pillow
+pyyaml
+numpy
+-e models/smflix

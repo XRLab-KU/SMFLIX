@@ -11,6 +11,7 @@ omegaconf
 lightning
 ultralytics
 tqdm
+ninja
 PyOpenGL
 timm
 colored

@@ -46,10 +46,21 @@ python demo.py
 
 ## Citation
 ```bibtex
-@misc{heo2026smflix,
- title  = {SMFLIX: A Unified Body-Head Model for Real-Time Expressive Human Mesh Recovery},
- author = {Seokhyeon Heo, Yunseong Oh, Youngwoon Cha},
- year   = {2026},
- note   = {Citation information will be updated upon publication}
+@article {cha2026smflix,
+   title={SMFLIX: A Unified Body-Head Model for Real-Time Expressive Human Mesh Recovery},
+   author={Heo, Seokhyeon and Oh, Yunseong and Cha, Youngwoon},
+   journal={Mathematics},
+   volume={14},
+   number={18},
+   articleno={3287},
+   numpages = {29},
+   year={2026},
+   issue_date = {September 2026},
+   month = {sep},
+   publisher={MDPI},
+   address = {Seoul, Korea},
+   keywords = {expressive human mesh recovery; parametric human model; 3D human reconstruction; 3D face reconstruction; human performance capture; digital human},
+   doi = {https://doi.org/10.3390/math14183287},
+   url = {https://www.mdpi.com/2227-7390/14/18/3287}
 }
 ```

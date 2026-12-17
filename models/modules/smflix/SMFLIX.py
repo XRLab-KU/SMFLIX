@@ -60,7 +60,7 @@ class SMFLIX(nn.Module):
     def __init__(self, flame_assets_dir, smflix_assets_dir,
                  n_shape=300, n_exp=50, with_texture=False, add_teeth=True,
                  check_pose=True, use_pca=False, num_pca_comps=6, flat_hand_mean=False, uv_size=512,
-                 num_body_betas=200, num_head_betas=300):
+                 num_body_betas=200, num_head_betas=300, j14_regressor_path=None):
         super().__init__()
 
         self.smflix = SMFLIXModel(
@@ -81,7 +81,8 @@ class SMFLIX(nn.Module):
         self.n_head_betas = num_head_betas
 
         # Joint regressor for correcting specific joints (from SMPLX_to_J14.pkl)
-        j14_regressor_path = osp.join(smflix_assets_dir, 'SMPLX_to_J14.pkl')
+        if j14_regressor_path is None:
+            j14_regressor_path = osp.join(smflix_assets_dir, 'SMPLX_to_J14.pkl')
         if osp.exists(j14_regressor_path):
             with open(j14_regressor_path, 'rb') as f:
                 j14_regressor = pickle.load(f, encoding='latin1')

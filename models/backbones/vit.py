@@ -306,7 +306,7 @@ class ViT(nn.Module):
 
     def forward_features(self, x):
         B, C, H, W = x.shape
-        x, (Hp, Wp) = self.patch_embed(x)  # patch 大小为 16 * 12
+        x, (Hp, Wp) = self.patch_embed(x)
 
         if self.pos_embed is not None:
             # fit for multiple GPU training

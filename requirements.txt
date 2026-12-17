@@ -20,4 +20,8 @@ trimesh
 pillow
 pyyaml
 numpy
+yt-dlp
+scikit-image
+joblib
+tensorboard
 -e models/smflix

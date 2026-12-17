@@ -30,6 +30,9 @@ class ConfigDict(dict):
         OmegaConf.set_readonly(self._dot_config, True)
         
     def __getattr__(self, name):
+        # pickle (DataLoader workers on Windows) looks up dunders before _dot_config is restored
+        if name.startswith('__') or name == '_dot_config':
+            raise AttributeError(name)
         if name == '_dump':
             return dict(self)
         if name == '_raw_string':

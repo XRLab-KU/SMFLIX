@@ -1,0 +1,157 @@
+MODEL:
+    NAME: 'PEAR_train'
+    bg_color: 0 #black 0 white 1
+    sh_degree: 0 #shs ((sh_degree+1)**2)*3   2  1  0
+    color_dim: &color_dim 32 # ((sh_degree+1)**2)*3     27 12 32
+    unprojection_size: 512 # img size for unprojecting points from depth map 296
+    uvmap_size: 512 #uvmap size for gaussians
+    feature_img_size: 256  # img size for extrating feature map 14*xx  original 518
+    feature_part_size: 280
+    image_size: &image_size 512
+    invtanfov: 24
+
+    dino_out_dim: 32   # 256   416-192-3  512-160-2 512-160-6× 512-192-5×
+    uv_out_dim: 96     # 768
+    smplx_fea_dim: 128 # 256
+    prj_out_dim: 128
+    global_vertex_dim: 256
+
+    opacity_threshold: 0.001
+
+    add_teeth: True
+    flame_assets_dir: 'assets/FLAME'
+    smplx_assets_dir: 'assets/SMPLX'
+    mano_assets_dir: 'assets/MANO'
+
+    with_head_feature: False   #Extract head features alone
+    with_static_offset: False
+    with_neural_refiner: True #True
+    with_smplx_tracking: False
+    with_uv_gaussian: True
+    with_smplx_gaussian: True
+    with_inverse_mapping: True
+    vertex_smaple_type: 'projection' #projection, uvmap
+
+    refiner_type: 'styleunet'  #styleunet(100) simpleunet(255) spade(150)
+    styleunet:
+        in_size: *image_size 
+        in_dim: *color_dim
+        out_dim: 3
+        out_size: *image_size
+        num_style_feat: 512
+        num_mlp: 8
+        channel_scale: 1
+        small: True
+    simpleunet:
+        in_size: *image_size 
+        in_dim: *color_dim
+        out_dim: 3
+        out_size: *image_size
+        channel_scale: 1
+    spade:
+        in_dim: *color_dim
+        mid_dim: 16
+        label_dim: 16
+        num_mid_blocks: 1
+        num_up_blocks: 0
+
+BACKBONE:
+    # ViTPose official configs (https://github.com/ViTAE-Transformer/ViTPose)
+    #               s       b       l       h
+    # depth         12      12      24      32
+    # drop_path     0.1     0.3     0.5     0.55
+    # embed_dim     384     768     1024    1280
+    # mlp_ratio     4       4       4       4
+    # num_heads     12      12      16      16
+    # patch_size    16      16      16      16
+    depth : 32
+    drop_path_rate : 0.55
+    embed_dim : 1280
+    img_size : [256, 192]
+    mlp_ratio : 4
+    num_heads : 16
+    patch_size : 16
+    qkv_bias : True
+    ratio : 1
+    use_checkpoint : False
+    backbone_ckpt : "pretrained_models/vitpose-h.pth"  # vitpose-s / vitpose-b / vitpose-l / vitpose-h
+
+HEAD:
+    context_dim : 1280
+    depth  : 6
+    dim_head : 64
+    dropout : 0.0
+    emb_dropout : .0
+    heads : 8
+    mlp_dim : 1024
+    norm : 'layer'
+
+TRAIN:
+    exp_str: 'exps_ehmv2'
+    batch_size: 32  # mlp 32
+    val_batch_size: 32
+    num_workers: 24
+    train_epochs: 70       # Fixed by SH Heo: changed from iter-based (train_iter) to epoch-based
+    val_interval: 1         # validation every N epochs
+    save_interval: 5       # checkpoint every N epochs
+    visual_interval: 5      # visualization every N epochs
+
+PHOTOMETRIC:
+    photo_image_size: 256
+    mask_ratio: 0.05
+    mask_dilation_radius: 10
+    body_mask_dilation_radius: 15
+
+OPTIMIZE:
+    name: 'Adam'
+
+    # Added by SH Heo (add lr scheduler)
+    learning_rate: 1.0e-5
+    scheduler: 'StepLR'
+    step_size: 10
+    gamma: 0.5
+
+    photo_lr: 1.0e-5
+    photo_lr_eta_min: 1.0e-8
+
+    lr_decay_rate: 0.03
+    lr_decay_iter: 200000
+    lambda_codebook: 1.0
+    lambda_l1: 1.0 #0.8
+    lambda_ssim: 0.0 #0.2
+    lambda_perpetual: 0.025 #0.025
+    lambda_lbs_weight: 100.0
+    lambda_dist: 1.0 #1.0
+    lambda_opacity_map:  0.0 #1.0 0.01
+    lambda_z_map: 100.0
+    lambda_head_crop: 0.25
+    lambda_hand_crop: 0.1
+    lambda_local_xyz: 0.01
+    lambda_local_scale: 1
+    lambda_reg_static_offset: 1.0e+1 #1.0e+1
+    lambda_reg_static_offset_lap: 3.0e+4 #3.3e+4
+
+    perpetual_increase_iter: 10000
+    # pruning_start_iter: 50000
+    lambda_perpetual_high: 0.05
+
+    threshold_local_xyz: 3.0
+    threshold_scale: 0.6
+    mask_threshold: 0.01
+
+DATASET:
+    NAME: 'PEAR'
+    origin_image_size: 1024
+    head_crop_size: 512
+    hand_crop_size: 512
+
+    root: '/path/to/SMFLIX-Set'
+    sources:
+        - type: 'signavatar'
+          ratio: 0.03125
+        - type: 'ubody'
+          ratio: 0.03125
+        - type: 'motionx'
+          ratio: 0.03125
+        - type: 'talkshow'
+          ratio: 0.03125

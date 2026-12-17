@@ -188,7 +188,7 @@ class TransformerCrossAttn(nn.Module):
         if len(context_list) != len(self.layers):
             raise ValueError(f"len(context_list) != len(self.layers) ({len(context_list)} != {len(self.layers)})")
 
-        for i, (self_attn, cross_attn, ff) in enumerate(self.layers):  # 6 层 transformer
+        for i, (self_attn, cross_attn, ff) in enumerate(self.layers):
             x = self_attn(x, *args) + x
             x = cross_attn(x, *args, context=context_list[i], idx=i) + x
             x = ff(x, *args) + x

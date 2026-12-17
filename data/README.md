@@ -26,11 +26,9 @@ python data/prepare.py --root /path/to/SMFLIX-Set --split all   # frames of trai
 
 It unzips the files, downloads and cuts the Talkshow clips, and extracts the frames into `images/`.
 
+- `--dataset talkshow ubody` prepares only those datasets.
 - `test` keeps every frame; `train` and `valid` keep every 8th frame (`000001`, `000009`, `000017`, ...).
 - If it stops or Talkshow downloads fail (YouTube often returns HTTP 403), run it again; finished steps are skipped.
-- `--dataset talkshow ubody` prepares only those datasets.
-- 6 Talkshow videos (203 `train` clips) can no longer be downloaded and are left out.
-- Afterwards the zips and `Talkshow/raw_videos/` can be deleted.
 
 ## 3. Directory structure
 

@@ -148,10 +148,10 @@ DATASET:
     root: '/path/to/SMFLIX-Set'
     sources:
         - type: 'signavatar'
-          ratio: 0.03125
+          ratio: 0.25
         - type: 'ubody'
-          ratio: 0.03125
+          ratio: 0.25
         - type: 'motionx'
-          ratio: 0.03125
+          ratio: 0.25
         - type: 'talkshow'
-          ratio: 0.03125
+          ratio: 0.25
